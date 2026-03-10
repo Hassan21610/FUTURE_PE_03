@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrefour Hypermarket Sharjah</title>
+  <style>
+    :root {
+      --bg: #f7f4eb;
+      --surface: #fffdf8;
+      --surface-strong: #ffffff;
+      --text: #17321f;
+      --muted: #5c6d61;
+      --primary: #0a8f4d;
+      --primary-dark: #066d3a;
+      --accent: #f3b233;
+      --border: #d9e2d6;
+      --shadow: 0 18px 40px rgba(23, 50, 31, 0.08);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(243, 178, 51, 0.18), transparent 32%),
+        linear-gradient(180deg, #fff9ef 0%, var(--bg) 45%, #eef5ee 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 253, 248, 0.9);
+      border-bottom: 1px solid rgba(217, 226, 214, 0.8);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(10, 143, 77, 0.1);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 4.7rem);
+      margin-top: 1rem;
+      max-width: 12ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin: 1.2rem 0 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.8rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .button-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .button-secondary {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #0d7f47 0%, #179659 100%);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -40px;
+      top: -40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-list {
+      padding: 0;
+      margin: 1rem 0 0;
+      list-style: none;
+    }
+
+    .hero-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    section {
+      padding: 2rem 0 4rem;
+    }
+
+    .intro-box,
+    .trust-box,
+    .cta-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box,
+    .trust-box {
+      padding: 2rem;
+    }
+
+    .section-head {
+      max-width: 62ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-head p,
+    .intro-box p,
+    .trust-box p,
+    .category-card p,
+    .cta-banner p {
+      color: var(--muted);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .benefit {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+
+    .benefit strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .category-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .category-card h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.35rem;
+    }
+
+    .choice-list {
+      margin: 1rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .trust-box {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .trust-points {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .trust-point {
+      background: #f5f9f3;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .cta-banner {
+      padding: 1.5rem;
+    }
+
+    .cta-banner h3 {
+      margin-bottom: 0.7rem;
+      font-size: 1.25rem;
+    }
+
+    .footer {
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .trust-box,
+      .benefits,
+      .categories-grid,
+      .cta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#" class="brand">Carrefour Hypermarket</a>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#categories">Categories</a>
+        <a href="#value">Why Shop Here</a>
+        <a href="#offers">Weekly Deals</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Everyday Shopping in Sharjah</span>
+          <h1>Everything You Need for Everyday Shopping in One Convenient Place</h1>
+          <p>Shop fresh groceries, household essentials, electronics, and weekly offers at Carrefour Hypermarket in Sharjah, UAE, with great value for every family.</p>
+          <div class="actions">
+            <a href="#categories" class="button button-primary">Shop Now</a>
+            <a href="#visit" class="button button-secondary">Visit Our Store</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Why Families Choose Carrefour</h3>
+          <p>Practical shopping, reliable quality, and strong value in one easy visit.</p>
+          <ul class="hero-list">
+            <li>Fresh food and daily essentials under one roof</li>
+            <li>Useful home products and everyday electronics</li>
+            <li>Weekly promotions that help customers save more</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="intro-box">
+          <div class="section-head">
+            <h2>Simple, Affordable, and Convenient</h2>
+          </div>
+          <p>Carrefour Hypermarket makes daily shopping simple, affordable, and stress-free. From fresh food and pantry staples to home products and useful electronics, customers can find what they need in one place while enjoying reliable quality and practical prices.</p>
+
+          <div class="benefits">
+            <article class="benefit">
+              <strong>Wide Product Range</strong>
+              Groceries, home essentials, and everyday products in one convenient store.
+            </article>
+            <article class="benefit">
+              <strong>Fresh Daily Needs</strong>
+              Fruits, vegetables, dairy, meat, and bakery items for family shopping.
+            </article>
+            <article class="benefit">
+              <strong>Better Value</strong>
+              Competitive prices and regular promotions that support smart spending.
+            </article>
+            <article class="benefit">
+              <strong>Convenient Experience</strong>
+              Suitable for quick visits and full weekly household shopping trips.
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured Shopping Categories</h2>
+          <p>Explore the products customers rely on every week for fresh meals, household routines, and everyday convenience.</p>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card">
+            <span class="category-tag">Fresh Groceries</span>
+            <h3>Fresh Groceries and Produce</h3>
+            <p>Find fresh fruits, vegetables, dairy products, meat, seafood, bakery items, and pantry staples selected for everyday quality and value.</p>
+            <ul class="choice-list">
+              <li>Fresh products for daily meals and family shopping</li>
+              <li>Reliable quality at practical prices</li>
+              <li>Easy one-stop grocery shopping</li>
+            </ul>
+          </article>
+
+          <article class="category-card">
+            <span class="category-tag">Home Essentials</span>
+            <h3>Household Essentials</h3>
+            <p>Shop cleaning supplies, personal care items, kitchen basics, paper goods, and other home essentials needed for daily living.</p>
+            <ul class="choice-list">
+              <li>Everything needed for the home in one place</li>
+              <li>Affordable options for regular household shopping</li>
+              <li>Trusted products for everyday use</li>
+            </ul>
+          </article>
+
+          <article class="category-card">
+            <span class="category-tag">Electronics</span>
+            <h3>Electronics and Appliances</h3>
+            <p>Browse useful electronics and home appliances, including small kitchen appliances, personal devices, and everyday tech products that add convenience to daily life.</p>
+            <ul class="choice-list">
+              <li>Practical products for home and personal use</li>
+              <li>Good value on trusted everyday items</li>
+              <li>Convenient to shop while buying groceries and essentials</li>
+            </ul>
+          </article>
+
+          <article class="category-card" id="offers">
+            <span class="category-tag">Promotions</span>
+            <h3>Weekly Deals and Promotions</h3>
+            <p>Discover weekly offers across groceries, household products, and selected electronics to help customers save on the items they buy most.</p>
+            <ul class="choice-list">
+              <li>Regular discounts on popular everyday products</li>
+              <li>Better value for family and bulk shopping</li>
+              <li>Easy way to save on weekly essentials</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="container">
+        <div class="trust-box">
+          <div>
+            <div class="section-head">
+              <h2>A Store Built for Practical Everyday Shopping</h2>
+              <p>Shopping for your home should be easy, reliable, and affordable. Carrefour Hypermarket in Sharjah is designed to give families a practical shopping experience with fresh products, trusted everyday items, and offers that help every budget go further.</p>
+            </div>
+          </div>
+
+          <div class="trust-points">
+            <div class="trust-point">Fresh selections for daily family meals</div>
+            <div class="trust-point">Trusted products for home and personal use</div>
+            <div class="trust-point">Convenient one-stop shopping for busy households</div>
+            <div class="trust-point">Weekly savings on items customers buy most</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="section-head">
+          <h2>Take the Next Step</h2>
+          <p>Choose the shopping option that fits your needs, whether you want to browse products, visit the store, or check current promotions.</p>
+        </div>
+
+        <div class="cta-grid">
+          <article class="cta-banner">
+            <h3>Shop Now</h3>
+            <p>Get the products you need for your home and family in one easy shopping experience.</p>
+            <a href="#categories" class="button button-primary">Shop Now</a>
+          </article>
+
+          <article class="cta-banner">
+            <h3>Visit Our Store</h3>
+            <p>Visit Carrefour Hypermarket in Sharjah and enjoy fresh products, great value, and convenient everyday shopping.</p>
+            <a href="#" class="button button-secondary">Visit Our Store</a>
+          </article>
+
+          <article class="cta-banner">
+            <h3>View Weekly Deals</h3>
+            <p>Check this week’s latest offers and save more on groceries, home essentials, and more.</p>
+            <a href="#offers" class="button button-secondary">View Weekly Deals</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Carrefour Hypermarket in Sharjah brings together fresh groceries, household essentials, electronics, and weekly savings in one convenient destination for everyday family shopping.
+    </div>
+  </footer>
+</body>
+</html>
