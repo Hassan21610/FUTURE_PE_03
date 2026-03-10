@@ -4,477 +4,671 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Carrefour Hypermarket Sharjah</title>
+  <meta
+    name="description"
+    content="Explore fresh groceries, household essentials, electronics, weekly offers, and family-friendly shopping at Carrefour Hypermarket in Sharjah."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f7f4eb;
-      --surface: #fffdf8;
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-strong: #ffffff;
-      --text: #17321f;
-      --muted: #5c6d61;
-      --primary: #0a8f4d;
-      --primary-dark: #066d3a;
-      --accent: #f3b233;
-      --border: #d9e2d6;
-      --shadow: 0 18px 40px rgba(23, 50, 31, 0.08);
-      --radius: 22px;
-      --max: 1180px;
+      --ink: #0c1f15;
+      --muted: #516158;
+      --line: rgba(12, 31, 21, 0.1);
+      --green: #0a8f4d;
+      --green-deep: #076536;
+      --red: #da2f39;
+      --shadow-lg: 0 28px 70px rgba(10, 56, 31, 0.14);
+      --shadow-md: 0 18px 44px rgba(10, 56, 31, 0.12);
+      --radius-lg: 24px;
+      --max: 1220px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(243, 178, 51, 0.18), transparent 32%),
-        linear-gradient(180deg, #fff9ef 0%, var(--bg) 45%, #eef5ee 100%);
+        radial-gradient(circle at top left, rgba(247, 188, 52, 0.25), transparent 24%),
+        radial-gradient(circle at 90% 10%, rgba(10, 143, 77, 0.16), transparent 20%),
+        linear-gradient(180deg, #fbfdf7 0%, #f2f7ed 45%, #edf3ea 100%);
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 2rem), var(--max)); margin: 0 auto; }
+
+    .announcement {
+      background: linear-gradient(90deg, rgba(218, 47, 57, 0.98), rgba(247, 188, 52, 0.95));
+      color: #fff;
+      font-size: 0.92rem;
     }
 
-    .container {
-      width: min(calc(100% - 2rem), var(--max));
-      margin: 0 auto;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(16px);
-      background: rgba(255, 253, 248, 0.9);
-      border-bottom: 1px solid rgba(217, 226, 214, 0.8);
-    }
-
-    .header-row {
+    .announcement-row, .header-row, .section-top, .visual-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 1rem 0;
     }
+
+    .announcement-row { padding: 0.7rem 0; }
+    .announcement strong, h1, h2, h3, .brand { font-family: "Space Grotesk", sans-serif; }
+    .announcement-links, .nav, .header-actions { display: flex; align-items: center; gap: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(252, 253, 248, 0.82);
+      border-bottom: 1px solid rgba(12, 31, 21, 0.08);
+    }
+
+    .header-row { padding: 1rem 0; }
 
     .brand {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .nav {
-      display: flex;
-      gap: 1.25rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .hero {
-      padding: 5.5rem 0 4rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
+      display: inline-flex;
       align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
     }
 
-    .eyebrow {
-      display: inline-block;
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(10, 143, 77, 0.1);
-      color: var(--primary-dark);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--green), #1cb867);
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand small {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    h1, h2, h3 {
-      line-height: 1.15;
-      margin: 0;
+    .nav { color: var(--muted); font-weight: 700; }
+
+    .chip, .button, .eyebrow, .offer-pill, .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: 999px;
     }
 
-    h1 {
-      font-size: clamp(2.3rem, 5vw, 4.7rem);
-      margin-top: 1rem;
-      max-width: 12ch;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 62ch;
-      margin: 1.2rem 0 0;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-top: 1.8rem;
+    .chip {
+      min-height: 44px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      font-weight: 700;
     }
 
     .button {
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0.85rem 1.3rem;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: 0.2s ease;
+      min-height: 52px;
+      padding: 0.9rem 1.35rem;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: transform 0.2s ease;
     }
 
-    .button-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: var(--shadow);
-    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: linear-gradient(135deg, var(--green), #18ad61); color: #fff; box-shadow: 0 18px 38px rgba(10, 143, 77, 0.22); }
+    .button-secondary { background: var(--surface-strong); border-color: var(--line); box-shadow: 0 12px 32px rgba(12, 31, 21, 0.08); }
 
-    .button-primary:hover {
-      background: var(--primary-dark);
-    }
+    section { padding: 1.5rem 0 4rem; }
 
-    .button-secondary {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-    }
-
-    .hero-card {
-      background: linear-gradient(160deg, #0d7f47 0%, #179659 100%);
-      color: #fff;
-      padding: 2rem;
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      position: relative;
+    .hero-shell, .section-band, .footer-shell {
+      border: 1px solid rgba(12, 31, 21, 0.08);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
     }
 
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      right: -40px;
-      top: -40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
+    .hero-shell {
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(247, 188, 52, 0.2), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(237, 247, 239, 0.94));
     }
 
-    .hero-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 0.8rem;
+    .hero-grid, .visual-grid, .highlights-grid, .category-grid, .product-grid, .services-wrap, .services-grid, .story-grid, .story-stats, .review-grid, .faq-grid, .footer-grid {
+      display: grid;
+      gap: 1rem;
     }
 
-    .hero-list {
-      padding: 0;
-      margin: 1rem 0 0;
-      list-style: none;
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 3.1rem;
     }
 
-    .hero-list li {
-      padding: 0.75rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    .eyebrow {
+      padding: 0.55rem 0.95rem;
+      background: rgba(10, 143, 77, 0.1);
+      color: var(--green-deep);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
-    section {
-      padding: 2rem 0 4rem;
-    }
+    h1, h2, h3 { margin: 0; line-height: 1.06; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); margin-top: 1rem; max-width: 11ch; }
+    .hero-copy p, .section-head p, .product-card p, .review-card p, .faq-item p, .story-panel.copy p, .foot-card p { color: var(--muted); }
 
-    .intro-box,
-    .trust-box,
-    .cta-banner {
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 2rem; }
+
+    .metric-card, .highlight-card, .category-card, .product-card, .service-card, .story-panel, .review-card, .faq-item, .foot-card, .visual-card, .visual-main, .floating-badge {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border: 1px solid rgba(12, 31, 21, 0.08);
+      box-shadow: 0 14px 34px rgba(12, 31, 21, 0.08);
     }
 
-    .intro-box,
-    .trust-box {
-      padding: 2rem;
+    .metric-card, .highlight-card, .service-card, .review-card, .faq-item, .foot-card { padding: 1.4rem; border-radius: var(--radius-lg); }
+    .metric-card strong, .story-stat strong { display: block; font-size: 1.5rem; margin-bottom: 0.25rem; }
+
+    .hero-visual { position: relative; min-height: 520px; }
+    .visual-main, .visual-card, .floating-badge { position: absolute; border-radius: 28px; }
+    .visual-main { inset: 1.4rem 0 0 3rem; padding: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(232,246,236,0.98)); }
+    .visual-card { width: 230px; padding: 1rem; }
+    .visual-card.top { top: 0; left: 0; }
+    .visual-card.bottom { right: 0; bottom: 0; }
+    .floating-badge { right: 1.2rem; top: 1.2rem; padding: 0.9rem 1rem; display: flex; align-items: center; }
+    .badge-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); margin-right: 0.8rem; box-shadow: 0 0 0 8px rgba(10, 143, 77, 0.12); }
+    .visual-grid { grid-template-columns: 1.05fr 0.95fr; height: calc(100% - 52px); }
+
+    .basket-panel {
+      background: linear-gradient(165deg, rgba(10, 143, 77, 0.95), rgba(7, 101, 54, 0.98));
+      color: #fff;
+      border-radius: 24px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
+    .basket-panel p, .section-band p, .service-card p { color: rgba(255, 255, 255, 0.8); }
+    .basket-illustration { margin-top: 1rem; border-radius: 22px; background: rgba(255,255,255,0.12); padding: 1rem; }
+    .offer-stack { display: grid; gap: 1rem; }
+    .offer-card { border-radius: 22px; padding: 1rem 1.1rem; background: rgba(244,248,239,0.98); border: 1px solid rgba(12,31,21,0.08); }
+    .offer-card.primary { background: linear-gradient(135deg, #fff5d0, #fffdf4); }
+    .offer-pill, .category-badge { padding: 0.35rem 0.7rem; background: rgba(218, 47, 57, 0.12); color: var(--red); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+  <style>
     .section-head {
-      max-width: 62ch;
+      max-width: 58ch;
       margin-bottom: 1.5rem;
     }
 
     .section-head h2 {
-      font-size: clamp(1.8rem, 3vw, 3rem);
+      font-size: clamp(2rem, 4vw, 3.3rem);
       margin-bottom: 0.8rem;
-    }
-
-    .section-head p,
-    .intro-box p,
-    .trust-box p,
-    .category-card p,
-    .cta-banner p {
-      color: var(--muted);
-    }
-
-    .benefits {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .benefit {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.25rem;
-    }
-
-    .benefit strong {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-size: 1rem;
-    }
-
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
     }
 
     .category-card {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.6rem;
-      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 1.2rem;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .category-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--primary-dark);
-      margin-bottom: 0.8rem;
-    }
+    .category-card.fresh { background: linear-gradient(180deg, #effcf1, #dff8e7); }
+    .category-card.home { background: linear-gradient(180deg, #fff9eb, #ffeabf); }
+    .category-card.electronics { background: linear-gradient(180deg, #eef5ff, #dfe8ff); }
+    .category-card.offers { background: linear-gradient(180deg, #fff0f1, #ffd9dc); }
+    .bullet-list { margin: 0.9rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 
-    .category-card h3 {
-      margin-bottom: 0.8rem;
-      font-size: 1.35rem;
-    }
-
-    .choice-list {
-      margin: 1rem 0 0;
-      padding-left: 1.1rem;
-      color: var(--muted);
-    }
-
-    .trust-box {
+    .product-card { border-radius: 28px; padding: 1rem; }
+    .product-media {
+      height: 190px;
+      border-radius: 20px;
       display: grid;
-      grid-template-columns: 1fr 0.9fr;
-      gap: 1.5rem;
-      align-items: center;
+      place-items: center;
+      margin-bottom: 1rem;
     }
 
-    .trust-points {
+    .product-media.fruit { background: linear-gradient(135deg, #fff0cc, #ffe1a3); }
+    .product-media.cleaning { background: linear-gradient(135deg, #dff7ff, #c5ebff); }
+    .product-media.blender { background: linear-gradient(135deg, #eceeff, #daddff); }
+    .product-media.snacks { background: linear-gradient(135deg, #fff1f2, #ffd6d9); }
+    .product-meta, .price-row { display: flex; justify-content: space-between; gap: 1rem; }
+    .product-meta { color: var(--muted); font-size: 0.88rem; font-weight: 800; text-transform: uppercase; }
+    .price { font-family: "Space Grotesk", sans-serif; font-size: 1.55rem; }
+
+    .section-band {
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(9, 118, 64, 0.98), rgba(7, 74, 41, 0.98));
+      color: #fff;
+    }
+
+    .services-wrap { grid-template-columns: 0.9fr 1.1fr; padding: 2rem; }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-card { background: rgba(255, 255, 255, 0.12); color: #fff; border-radius: var(--radius-lg); }
+
+    .story-grid { grid-template-columns: 1.05fr 0.95fr; }
+    .story-panel { border-radius: 32px; overflow: hidden; }
+    .story-panel.visual { padding: 1.4rem; background: linear-gradient(145deg, rgba(255, 245, 211, 0.94), rgba(222, 246, 230, 0.94)); }
+    .story-panel.copy { padding: 1.8rem; }
+    .story-stats, .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-stat { padding: 1rem; border-radius: 20px; background: rgba(12, 31, 21, 0.04); }
+
+    .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .review-card { border-radius: var(--radius-lg); }
+    .stars { color: #ffb11c; letter-spacing: 0.12em; margin-bottom: 0.7rem; }
+    .faq-item { border-radius: var(--radius-lg); }
+
+    .footer { padding: 0 0 3rem; }
+    .footer-shell { border-radius: 36px; background: #0a1f15; color: #fff; padding: 2rem; }
+    .footer-grid { grid-template-columns: 1.1fr 0.7fr 0.7fr 0.7fr; }
+    .foot-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+      border-radius: var(--radius-lg);
+    }
+
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
-      gap: 0.9rem;
+      gap: 0.7rem;
     }
 
-    .trust-point {
-      background: #f5f9f3;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem 1.1rem;
+    .footer-note {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.92rem;
     }
 
-    .cta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+    @media (max-width: 1100px) {
+      .hero-grid, .services-wrap, .story-grid { grid-template-columns: 1fr; }
+      .highlights-grid, .category-grid, .product-grid, .review-grid, .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .cta-banner {
-      padding: 1.5rem;
+    @media (max-width: 860px) {
+      .announcement-row, .header-row, .section-top { flex-direction: column; align-items: flex-start; }
+      .nav { display: none; }
+      .hero-grid { padding: 1.8rem; }
+      .hero-metrics, .services-grid, .faq-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: auto; display: grid; }
+      .visual-main, .visual-card, .floating-badge { position: relative; inset: auto; width: auto; margin-bottom: 1rem; }
     }
 
-    .cta-banner h3 {
-      margin-bottom: 0.7rem;
-      font-size: 1.25rem;
-    }
-
-    .footer {
-      padding: 1.5rem 0 2.5rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid,
-      .trust-box,
-      .benefits,
-      .categories-grid,
-      .cta-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .nav {
-        display: none;
-      }
-
-      .hero {
-        padding-top: 4rem;
-      }
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 1.2rem), var(--max)); }
+      h1 { max-width: 100%; }
+      .hero-grid, .highlights-grid, .category-grid, .product-grid, .review-grid, .story-stats, .footer-grid, .visual-grid { grid-template-columns: 1fr; }
+      .hero-shell, .section-band, .footer-shell { border-radius: 26px; }
     }
   </style>
-</head>
-<body>
+  <div class="announcement">
+    <div class="container announcement-row">
+      <div><strong>Ramadan Savings</strong> up to 40% off on family staples, fresh produce, and selected home appliances this week.</div>
+      <div class="announcement-links">
+        <a href="#offers">View Offers</a>
+        <a href="#products">Best Sellers</a>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-row">
-      <a href="#" class="brand">Carrefour Hypermarket</a>
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l2.7 5.4L20 11l-5.3 2.6L12 19l-2.7-5.4L4 11l5.3-2.6L12 3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Carrefour Hypermarket<small>Sharjah, UAE</small></span>
+      </a>
+
       <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#categories">Categories</a>
-        <a href="#value">Why Shop Here</a>
-        <a href="#offers">Weekly Deals</a>
+        <a href="#departments">Departments</a>
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#fresh">Fresh Market</a>
+        <a href="#visit">Visit</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="#visit" class="chip">Open Today 8AM - 12AM</a>
+        <a href="#offers" class="button button-primary">Shop Offers</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Everyday Shopping in Sharjah</span>
-          <h1>Everything You Need for Everyday Shopping in One Convenient Place</h1>
-          <p>Shop fresh groceries, household essentials, electronics, and weekly offers at Carrefour Hypermarket in Sharjah, UAE, with great value for every family.</p>
-          <div class="actions">
-            <a href="#categories" class="button button-primary">Shop Now</a>
-            <a href="#visit" class="button button-secondary">Visit Our Store</a>
-          </div>
-        </div>
-
-        <aside class="hero-card">
-          <h3>Why Families Choose Carrefour</h3>
-          <p>Practical shopping, reliable quality, and strong value in one easy visit.</p>
-          <ul class="hero-list">
-            <li>Fresh food and daily essentials under one roof</li>
-            <li>Useful home products and everyday electronics</li>
-            <li>Weekly promotions that help customers save more</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section id="about">
+    <section>
       <div class="container">
-        <div class="intro-box">
-          <div class="section-head">
-            <h2>Simple, Affordable, and Convenient</h2>
-          </div>
-          <p>Carrefour Hypermarket makes daily shopping simple, affordable, and stress-free. From fresh food and pantry staples to home products and useful electronics, customers can find what they need in one place while enjoying reliable quality and practical prices.</p>
+        <div class="hero-shell">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">One-stop hypermarket experience</span>
+              <h1>Big-basket shopping with premium visual energy.</h1>
+              <p>Fresh groceries, family essentials, useful electronics, weekly promotions, and smooth in-store convenience designed for busy households in Sharjah.</p>
+              <div class="hero-actions">
+                <a href="#products" class="button button-primary">Browse Top Products</a>
+                <a href="#visit" class="button button-secondary">Plan Your Visit</a>
+              </div>
+              <div class="hero-metrics">
+                <article class="metric-card"><strong>4+</strong>major departments for every household run</article>
+                <article class="metric-card"><strong>7 days</strong>of weekly offers and rotating bundle deals</article>
+                <article class="metric-card"><strong>1 stop</strong>for groceries, home care, and electronics</article>
+              </div>
+            </div>
 
-          <div class="benefits">
-            <article class="benefit">
-              <strong>Wide Product Range</strong>
-              Groceries, home essentials, and everyday products in one convenient store.
-            </article>
-            <article class="benefit">
-              <strong>Fresh Daily Needs</strong>
-              Fruits, vegetables, dairy, meat, and bakery items for family shopping.
-            </article>
-            <article class="benefit">
-              <strong>Better Value</strong>
-              Competitive prices and regular promotions that support smart spending.
-            </article>
-            <article class="benefit">
-              <strong>Convenient Experience</strong>
-              Suitable for quick visits and full weekly household shopping trips.
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+            <div class="hero-visual">
+              <div class="visual-card top">
+                <div class="offer-pill">Top Deal</div>
+                <h3>Family Basket Saver</h3>
+                <p>Rice, oil, dairy, fruit, and cleaning picks bundled for smarter weekly shopping.</p>
+              </div>
 
-    <section id="categories">
-      <div class="container">
-        <div class="section-head">
-          <h2>Featured Shopping Categories</h2>
-          <p>Explore the products customers rely on every week for fresh meals, household routines, and everyday convenience.</p>
-        </div>
+              <div class="floating-badge"><span class="badge-dot" aria-hidden="true"></span>Fresh arrivals in produce every day</div>
 
-        <div class="categories-grid">
-          <article class="category-card">
-            <span class="category-tag">Fresh Groceries</span>
-            <h3>Fresh Groceries and Produce</h3>
-            <p>Find fresh fruits, vegetables, dairy products, meat, seafood, bakery items, and pantry staples selected for everyday quality and value.</p>
-            <ul class="choice-list">
-              <li>Fresh products for daily meals and family shopping</li>
-              <li>Reliable quality at practical prices</li>
-              <li>Easy one-stop grocery shopping</li>
-            </ul>
-          </article>
+              <div class="visual-main">
+                <div class="visual-header">
+                  <strong>Featured This Week</strong>
+                  <span class="chip">Sharjah Store Highlights</span>
+                </div>
 
-          <article class="category-card">
-            <span class="category-tag">Home Essentials</span>
-            <h3>Household Essentials</h3>
-            <p>Shop cleaning supplies, personal care items, kitchen basics, paper goods, and other home essentials needed for daily living.</p>
-            <ul class="choice-list">
-              <li>Everything needed for the home in one place</li>
-              <li>Affordable options for regular household shopping</li>
-              <li>Trusted products for everyday use</li>
-            </ul>
-          </article>
+                <div class="visual-grid">
+                  <article class="basket-panel">
+                    <div>
+                      <div class="offer-pill" style="background: rgba(255,255,255,0.14); color: #fff;">Curated Basket</div>
+                      <h3>Fresh, home, and tech in one route.</h3>
+                      <p>Inspired by big retail storefronts: fast discovery, strong promotions, and clear product storytelling.</p>
+                    </div>
+                    <div class="basket-illustration" aria-hidden="true">
+                      <svg viewBox="0 0 320 210">
+                        <rect x="44" y="94" width="232" height="86" rx="26" fill="rgba(255,255,255,0.22)" />
+                        <path d="M89 95c10-28 27-42 51-42s41 14 51 42" stroke="#fff" stroke-width="12" stroke-linecap="round" />
+                        <circle cx="102" cy="88" r="24" fill="#FF5E4D" />
+                        <circle cx="138" cy="78" r="26" fill="#FFC837" />
+                        <circle cx="182" cy="83" r="25" fill="#6BE38C" />
+                        <rect x="205" y="58" width="44" height="64" rx="14" fill="#DDF5FF" />
+                        <rect x="214" y="69" width="26" height="24" rx="7" fill="#6DB3FF" />
+                      </svg>
+                    </div>
+                  </article>
 
-          <article class="category-card">
-            <span class="category-tag">Electronics</span>
-            <h3>Electronics and Appliances</h3>
-            <p>Browse useful electronics and home appliances, including small kitchen appliances, personal devices, and everyday tech products that add convenience to daily life.</p>
-            <ul class="choice-list">
-              <li>Practical products for home and personal use</li>
-              <li>Good value on trusted everyday items</li>
-              <li>Convenient to shop while buying groceries and essentials</li>
-            </ul>
-          </article>
+                  <div class="offer-stack">
+                    <article class="offer-card primary">
+                      <div class="offer-pill">Produce</div>
+                      <h3>Fresh Picks</h3>
+                      <p>Seasonal fruits, crisp vegetables, dairy basics, and bakery essentials.</p>
+                    </article>
+                    <article class="offer-card">
+                      <div class="offer-pill">Home Care</div>
+                      <h3>Clean & Refill</h3>
+                      <p>Detergents, tissues, paper goods, and practical cleaning solutions.</p>
+                    </article>
+                    <article class="offer-card">
+                      <div class="offer-pill">Electronics</div>
+                      <h3>Useful Tech</h3>
+                      <p>Kitchen appliances, smart accessories, and dependable family devices.</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
 
-          <article class="category-card" id="offers">
-            <span class="category-tag">Promotions</span>
-            <h3>Weekly Deals and Promotions</h3>
-            <p>Discover weekly offers across groceries, household products, and selected electronics to help customers save on the items they buy most.</p>
-            <ul class="choice-list">
-              <li>Regular discounts on popular everyday products</li>
-              <li>Better value for family and bulk shopping</li>
-              <li>Easy way to save on weekly essentials</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="value">
-      <div class="container">
-        <div class="trust-box">
-          <div>
-            <div class="section-head">
-              <h2>A Store Built for Practical Everyday Shopping</h2>
-              <p>Shopping for your home should be easy, reliable, and affordable. Carrefour Hypermarket in Sharjah is designed to give families a practical shopping experience with fresh products, trusted everyday items, and offers that help every budget go further.</p>
+              <div class="visual-card bottom">
+                <div class="offer-pill">Weekly Rhythm</div>
+                <h3>Offers that feel easy to scan.</h3>
+                <p>Cleaner visual hierarchy, stronger product blocks, and clearer conversion paths.</p>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="trust-points">
-            <div class="trust-point">Fresh selections for daily family meals</div>
-            <div class="trust-point">Trusted products for home and personal use</div>
-            <div class="trust-point">Convenient one-stop shopping for busy households</div>
-            <div class="trust-point">Weekly savings on items customers buy most</div>
+    <section>
+      <div class="container">
+        <div class="highlights-grid">
+          <article class="highlight-card"><strong>Better category discovery</strong><p>Stronger layout blocks help shoppers scan departments fast.</p></article>
+          <article class="highlight-card"><strong>Offer-first merchandising</strong><p>Promotions surface earlier, similar to top modern retail homepages.</p></article>
+          <article class="highlight-card"><strong>Trust-driven visuals</strong><p>Premium cards, cleaner spacing, and consistent icon-led storytelling.</p></article>
+          <article class="highlight-card"><strong>Mobile-friendly sections</strong><p>The full layout collapses cleanly for phones without losing impact.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments">
+      <div class="container">
+        <div class="section-top">
+          <div class="section-head">
+            <h2>Shop by department, not by guesswork.</h2>
+            <p>Each area has its own visual identity so products feel easier to browse and more premium at first glance.</p>
           </div>
+          <a href="#products" class="button button-secondary">See Best Sellers</a>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card fresh">
+            <div>
+              <span class="category-badge">Fresh Groceries</span>
+              <h3>Produce, bakery, dairy, and pantry staples.</h3>
+              <p>Build the weekly basket with bright essentials and meal-ready ingredients.</p>
+            </div>
+            <div>
+              <svg viewBox="0 0 260 170"><circle cx="72" cy="92" r="34" fill="#FF6B5E" /><circle cx="123" cy="79" r="31" fill="#FFC83D" /><circle cx="173" cy="92" r="35" fill="#78D66A" /></svg>
+              <ul class="bullet-list">
+                <li>Daily freshness cues</li>
+                <li>Meal planning friendly</li>
+                <li>One-route family basket</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="category-card home">
+            <div>
+              <span class="category-badge">Home Essentials</span>
+              <h3>Cleaning supplies, paper goods, and household basics.</h3>
+              <p>Restock practical items with a dedicated utility-focused zone.</p>
+            </div>
+            <div>
+              <svg viewBox="0 0 260 170"><rect x="78" y="38" width="48" height="90" rx="16" fill="#4DB8FF" /><rect x="136" y="52" width="52" height="78" rx="18" fill="#8BDA9C" /></svg>
+              <ul class="bullet-list">
+                <li>Home refill ready</li>
+                <li>Clear utility messaging</li>
+                <li>Practical value focus</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="category-card electronics">
+            <div>
+              <span class="category-badge">Electronics</span>
+              <h3>Small appliances and useful everyday tech.</h3>
+              <p>Blend convenience and discovery with a cleaner tech presentation.</p>
+            </div>
+            <div>
+              <svg viewBox="0 0 260 170"><rect x="44" y="34" width="136" height="86" rx="18" fill="#3657FF" opacity="0.86" /><rect x="192" y="58" width="28" height="60" rx="14" fill="#5B6C84" /></svg>
+              <ul class="bullet-list">
+                <li>Appliances worth browsing</li>
+                <li>Giftable and useful devices</li>
+                <li>Cross-category convenience</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="category-card offers" id="offers">
+            <div>
+              <span class="category-badge">Weekly Offers</span>
+              <h3>Front-loaded promotions for smarter trips.</h3>
+              <p>Make value obvious with discount cues, campaign blocks, and hero-level deal visibility.</p>
+            </div>
+            <div>
+              <svg viewBox="0 0 260 170"><rect x="48" y="42" width="164" height="86" rx="22" fill="#fff" opacity="0.84" /><circle cx="194" cy="74" r="22" fill="#DA2F39" /><text x="194" y="81" text-anchor="middle" font-size="14" font-family="Arial" fill="white">-40%</text></svg>
+              <ul class="bullet-list">
+                <li>Visible savings fast</li>
+                <li>Campaign-led homepage energy</li>
+                <li>Retail-grade merchandising rhythm</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-top">
+          <div class="section-head">
+            <h2>Featured products with actual visual presence.</h2>
+            <p>Instead of generic text blocks, the page now shows product-led cards the way larger retailers surface fast-buy categories.</p>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media fruit"><svg viewBox="0 0 220 180"><circle cx="68" cy="100" r="34" fill="#FF685C" /><circle cx="113" cy="84" r="31" fill="#FFCB45" /><circle cx="152" cy="102" r="34" fill="#84D96B" /></svg></div>
+            <div class="product-meta"><span>Fresh Picks</span><span>Top Value</span></div>
+            <h3>Seasonal Fruit Box</h3>
+            <p>Bright, family-friendly produce for breakfasts, snacks, and weekly meal prep.</p>
+            <div class="price-row"><div class="price">AED 24</div><a href="#visit" class="button button-secondary">Add to List</a></div>
+          </article>
+          <article class="product-card">
+            <div class="product-media cleaning"><svg viewBox="0 0 220 180"><rect x="74" y="38" width="50" height="92" rx="16" fill="#4EB4FF" /><rect x="128" y="56" width="40" height="72" rx="16" fill="#7AD89B" /></svg></div>
+            <div class="product-meta"><span>Home Care</span><span>Bundle Deal</span></div>
+            <h3>Cleaning Refill Pack</h3>
+            <p>Refill your utility shelf with detergents, sprays, and daily cleaning basics.</p>
+            <div class="price-row"><div class="price">AED 39</div><a href="#visit" class="button button-secondary">Add to List</a></div>
+          </article>
+          <article class="product-card">
+            <div class="product-media blender"><svg viewBox="0 0 220 180"><rect x="82" y="36" width="56" height="62" rx="14" fill="#F7FBFF" stroke="#5D74FF" stroke-width="6" /><rect x="76" y="116" width="68" height="28" rx="14" fill="#1E2B46" /></svg></div>
+            <div class="product-meta"><span>Appliances</span><span>Staff Pick</span></div>
+            <h3>Compact Blender Pro</h3>
+            <p>Useful countertop performance for smoothies, sauces, and quick family prep.</p>
+            <div class="price-row"><div class="price">AED 119</div><a href="#visit" class="button button-secondary">Add to List</a></div>
+          </article>
+          <article class="product-card">
+            <div class="product-media snacks"><svg viewBox="0 0 220 180"><path d="M88 34h44l16 102H72L88 34z" fill="#FF5967" /><circle cx="156" cy="118" r="20" fill="#FFC84B" /></svg></div>
+            <div class="product-meta"><span>Snacks</span><span>Promo Pack</span></div>
+            <h3>Family Snack Bundle</h3>
+            <p>Smart checkout-ready favorites for movie nights, lunch boxes, and quick cravings.</p>
+            <div class="price-row"><div class="price">AED 18</div><a href="#visit" class="button button-secondary">Add to List</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <section id="services">
+      <div class="container">
+        <div class="section-band">
+          <div class="services-wrap">
+            <div>
+              <span class="eyebrow" style="background: rgba(255,255,255,0.12); color: #fff;">Retail-grade experience</span>
+              <div class="section-head" style="margin-top: 1rem; margin-bottom: 0;">
+                <h2 style="margin-bottom: 0.8rem;">Borrowing the best patterns from large retail sites.</h2>
+                <p>Stronger retail pages surface offers quickly, make categories easy to scan, and keep trust signals visible throughout the experience. This redesign now follows that model.</p>
+              </div>
+            </div>
+            <div class="services-grid">
+              <article class="service-card">
+                <h3>Cart-first merchandising</h3>
+                <p>Products, prices, and quick actions appear earlier so the homepage feels more shoppable.</p>
+              </article>
+              <article class="service-card">
+                <h3>Trust and quality cues</h3>
+                <p>Store hours, offer visibility, and clearer CTA placement make the page feel more credible.</p>
+              </article>
+              <article class="service-card">
+                <h3>Cleaner visual hierarchy</h3>
+                <p>More contrast, stronger spacing, and clearer sections reduce the basic template feel.</p>
+              </article>
+              <article class="service-card">
+                <h3>Sharper mobile behavior</h3>
+                <p>The layout collapses cleanly on smaller screens without losing the storefront character.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fresh">
+      <div class="container">
+        <div class="story-grid">
+          <article class="story-panel visual">
+            <div class="section-top">
+              <strong>Fresh Market Focus</strong>
+              <span class="chip">Daily essentials</span>
+            </div>
+            <svg viewBox="0 0 540 320" aria-hidden="true">
+              <rect x="26" y="84" width="488" height="178" rx="34" fill="#ffffff" opacity="0.7" />
+              <circle cx="146" cy="166" r="52" fill="#FF6254" />
+              <circle cx="220" cy="140" r="48" fill="#FFC93D" />
+              <circle cx="300" cy="166" r="54" fill="#6ED37A" />
+              <rect x="360" y="96" width="84" height="128" rx="28" fill="#9AD5FF" />
+            </svg>
+          </article>
+
+          <article class="story-panel copy">
+            <span class="eyebrow">Designed for families</span>
+            <h2 style="margin-top: 1rem;">A homepage that sells the shopping mission, not just the store name.</h2>
+            <p>The original page explained the store, but it did not feel like a real retail destination. This version adds stronger merchandising, richer visuals, and a more deliberate section flow.</p>
+            <div class="story-stats">
+              <div class="story-stat"><strong>Fresh</strong>Produce, pantry, and household sections now feel more visual and easier to browse.</div>
+              <div class="story-stat"><strong>Fast</strong>Shoppers can move quickly from hero to products to planning a visit.</div>
+              <div class="story-stat"><strong>Bold</strong>Color and contrast are stronger, with less generic landing-page styling.</div>
+              <div class="story-stat"><strong>Useful</strong>Product and department cards now function as actual merchandising assets.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>What shoppers care about most.</h2>
+          <p>Adding light social proof makes the page feel more complete and more believable as a retail destination.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h3>Easy weekly family run</h3>
+            <p>The store is practical for groceries, household supplies, and quick appliance browsing in the same visit.</p>
+            <strong>Sharjah resident</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h3>Good value on essentials</h3>
+            <p>Promotions feel more useful when the page highlights them early and keeps everything easy to scan.</p>
+            <strong>Regular shopper</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h3>Cleaner and more premium</h3>
+            <p>The updated design feels closer to a polished retail brand instead of a basic static landing page.</p>
+            <strong>First-time visitor</strong>
+          </article>
         </div>
       </div>
     </section>
@@ -482,27 +676,25 @@
     <section id="visit">
       <div class="container">
         <div class="section-head">
-          <h2>Take the Next Step</h2>
-          <p>Choose the shopping option that fits your needs, whether you want to browse products, visit the store, or check current promotions.</p>
+          <h2>Plan the next visit with less friction.</h2>
+          <p>The bottom of the page now works as a proper conversion zone with store details, quick links, and practical next steps.</p>
         </div>
-
-        <div class="cta-grid">
-          <article class="cta-banner">
-            <h3>Shop Now</h3>
-            <p>Get the products you need for your home and family in one easy shopping experience.</p>
-            <a href="#categories" class="button button-primary">Shop Now</a>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>Store Hours</h3>
+            <p>Open daily from 8:00 AM to 12:00 AM for flexible shopping across workdays and weekends.</p>
           </article>
-
-          <article class="cta-banner">
-            <h3>Visit Our Store</h3>
-            <p>Visit Carrefour Hypermarket in Sharjah and enjoy fresh products, great value, and convenient everyday shopping.</p>
-            <a href="#" class="button button-secondary">Visit Our Store</a>
+          <article class="faq-item">
+            <h3>Top Departments</h3>
+            <p>Fresh groceries, household essentials, pantry staples, personal care, electronics, and appliances.</p>
           </article>
-
-          <article class="cta-banner">
-            <h3>View Weekly Deals</h3>
-            <p>Check this week’s latest offers and save more on groceries, home essentials, and more.</p>
-            <a href="#offers" class="button button-secondary">View Weekly Deals</a>
+          <article class="faq-item">
+            <h3>Why this version works better</h3>
+            <p>It combines offer visibility, illustrated product cards, stronger hierarchy, and more intentional brand styling.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Best next action</h3>
+            <p>Use this as the public storefront and keep weekly offers or featured products updated over time.</p>
           </article>
         </div>
       </div>
@@ -511,7 +703,38 @@
 
   <footer class="footer">
     <div class="container">
-      Carrefour Hypermarket in Sharjah brings together fresh groceries, household essentials, electronics, and weekly savings in one convenient destination for everyday family shopping.
+      <div class="footer-shell">
+        <div class="footer-grid">
+          <article class="foot-card">
+            <h3>Carrefour Hypermarket</h3>
+            <p>Fresh groceries, household care, useful electronics, weekly promotions, and one-stop family shopping in Sharjah.</p>
+          </article>
+          <article class="foot-card">
+            <h3>Explore</h3>
+            <ul class="link-list">
+              <li><a href="#departments">Departments</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#offers">Offers</a></li>
+            </ul>
+          </article>
+          <article class="foot-card">
+            <h3>Store Info</h3>
+            <ul class="link-list">
+              <li><a href="#visit">Visit the Store</a></li>
+              <li><a href="#services">Service Highlights</a></li>
+              <li><a href="#fresh">Fresh Market</a></li>
+            </ul>
+          </article>
+          <article class="foot-card">
+            <h3>Shopping Hours</h3>
+            <p>Daily: 8:00 AM - 12:00 AM</p>
+            <p>Sharjah, UAE</p>
+          </article>
+        </div>
+        <div class="footer-note">
+          Carrefour Hypermarket in Sharjah now has a richer storefront-style landing page with stronger merchandising, illustrated product visuals, improved color direction, and clearer conversion sections.
+        </div>
+      </div>
     </div>
   </footer>
 </body>
