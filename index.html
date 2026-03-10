@@ -169,7 +169,7 @@
     }
 
     h1, h2, h3 { margin: 0; line-height: 1.06; }
-    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); margin-top: 1rem; max-width: 11ch; }
+    h1 { font-size: clamp(2.6rem, 5.4vw, 4.9rem); margin-top: 1rem; max-width: 9ch; }
     .hero-copy p, .section-head p, .product-card p, .review-card p, .faq-item p, .story-panel.copy p, .foot-card p { color: var(--muted); }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
@@ -184,15 +184,18 @@
     .metric-card, .highlight-card, .service-card, .review-card, .faq-item, .foot-card { padding: 1.4rem; border-radius: var(--radius-lg); }
     .metric-card strong, .story-stat strong { display: block; font-size: 1.5rem; margin-bottom: 0.25rem; }
 
-    .hero-visual { position: relative; min-height: 520px; }
-    .visual-main, .visual-card, .floating-badge { position: absolute; border-radius: 28px; }
-    .visual-main { inset: 1.4rem 0 0 3rem; padding: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(232,246,236,0.98)); }
-    .visual-card { width: 230px; padding: 1rem; }
-    .visual-card.top { top: 0; left: 0; }
-    .visual-card.bottom { right: 0; bottom: 0; }
-    .floating-badge { right: 1.2rem; top: 1.2rem; padding: 0.9rem 1rem; display: flex; align-items: center; }
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      min-height: auto;
+    }
+    .visual-main, .visual-card, .floating-badge { position: relative; border-radius: 28px; width: auto; inset: auto; }
+    .visual-main { padding: 1.2rem; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(232,246,236,0.98)); }
+    .visual-card { padding: 1rem; }
+    .floating-badge { padding: 0.9rem 1rem; display: flex; align-items: center; }
     .badge-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); margin-right: 0.8rem; box-shadow: 0 0 0 8px rgba(10, 143, 77, 0.12); }
-    .visual-grid { grid-template-columns: 1.05fr 0.95fr; height: calc(100% - 52px); }
+    .visual-grid { grid-template-columns: 1.1fr 0.9fr; height: auto; align-items: stretch; }
 
     .basket-panel {
       background: linear-gradient(165deg, rgba(10, 143, 77, 0.95), rgba(7, 101, 54, 0.98));
@@ -205,7 +208,21 @@
     }
 
     .basket-panel p, .section-band p, .service-card p { color: rgba(255, 255, 255, 0.8); }
-    .basket-illustration { margin-top: 1rem; border-radius: 22px; background: rgba(255,255,255,0.12); padding: 1rem; }
+    .basket-illustration {
+      margin-top: 1rem;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 230px;
+    }
+    .basket-illustration img,
+    .category-photo img,
+    .product-media img,
+    .story-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .offer-stack { display: grid; gap: 1rem; }
     .offer-card { border-radius: 22px; padding: 1rem 1.1rem; background: rgba(244,248,239,0.98); border: 1px solid rgba(12,31,21,0.08); }
     .offer-card.primary { background: linear-gradient(135deg, #fff5d0, #fffdf4); }
@@ -227,10 +244,11 @@
     .category-card {
       border-radius: 28px;
       padding: 1.2rem;
-      min-height: 340px;
+      min-height: 360px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
 
     .category-card.fresh { background: linear-gradient(180deg, #effcf1, #dff8e7); }
@@ -239,13 +257,20 @@
     .category-card.offers { background: linear-gradient(180deg, #fff0f1, #ffd9dc); }
     .bullet-list { margin: 0.9rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 
+    .category-photo {
+      height: 220px;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-top: 1rem;
+      box-shadow: 0 16px 32px rgba(12, 31, 21, 0.12);
+    }
+
     .product-card { border-radius: 28px; padding: 1rem; }
     .product-media {
-      height: 190px;
+      height: 220px;
       border-radius: 20px;
-      display: grid;
-      place-items: center;
       margin-bottom: 1rem;
+      overflow: hidden;
     }
 
     .product-media.fruit { background: linear-gradient(135deg, #fff0cc, #ffe1a3); }
@@ -268,7 +293,13 @@
 
     .story-grid { grid-template-columns: 1.05fr 0.95fr; }
     .story-panel { border-radius: 32px; overflow: hidden; }
-    .story-panel.visual { padding: 1.4rem; background: linear-gradient(145deg, rgba(255, 245, 211, 0.94), rgba(222, 246, 230, 0.94)); }
+    .story-panel.visual { padding: 1rem; background: linear-gradient(145deg, rgba(255, 245, 211, 0.94), rgba(222, 246, 230, 0.94)); }
+    .story-image-wrap {
+      margin-top: 1rem;
+      height: 360px;
+      overflow: hidden;
+      border-radius: 24px;
+    }
     .story-panel.copy { padding: 1.8rem; }
     .story-stats, .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-stat { padding: 1rem; border-radius: 20px; background: rgba(12, 31, 21, 0.04); }
@@ -315,7 +346,7 @@
       .hero-grid { padding: 1.8rem; }
       .hero-metrics, .services-grid, .faq-grid { grid-template-columns: 1fr; }
       .hero-visual { min-height: auto; display: grid; }
-      .visual-main, .visual-card, .floating-badge { position: relative; inset: auto; width: auto; margin-bottom: 1rem; }
+      .visual-main, .visual-card, .floating-badge { position: relative; inset: auto; width: auto; margin-bottom: 0; }
     }
 
     @media (max-width: 640px) {
@@ -350,7 +381,7 @@
         <a href="#departments">Departments</a>
         <a href="#products">Products</a>
         <a href="#services">Services</a>
-        <a href="#fresh">Fresh Market</a>
+        <a href="#about">About</a>
         <a href="#visit">Visit</a>
       </nav>
 
@@ -368,7 +399,7 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <span class="eyebrow">One-stop hypermarket experience</span>
-              <h1>Big-basket shopping with premium visual energy.</h1>
+              <h1>Big-basket shopping built around fresh value.</h1>
               <p>Fresh groceries, family essentials, useful electronics, weekly promotions, and smooth in-store convenience designed for busy households in Sharjah.</p>
               <div class="hero-actions">
                 <a href="#products" class="button button-primary">Browse Top Products</a>
@@ -400,19 +431,11 @@
                   <article class="basket-panel">
                     <div>
                       <div class="offer-pill" style="background: rgba(255,255,255,0.14); color: #fff;">Curated Basket</div>
-                      <h3>Fresh, home, and tech in one route.</h3>
-                      <p>Inspired by big retail storefronts: fast discovery, strong promotions, and clear product storytelling.</p>
+                      <h3>Fresh, home, and tech in one smooth visit.</h3>
+                      <p>Now paired with real store imagery so the page feels closer to a modern retail homepage instead of a placeholder design.</p>
                     </div>
-                    <div class="basket-illustration" aria-hidden="true">
-                      <svg viewBox="0 0 320 210">
-                        <rect x="44" y="94" width="232" height="86" rx="26" fill="rgba(255,255,255,0.22)" />
-                        <path d="M89 95c10-28 27-42 51-42s41 14 51 42" stroke="#fff" stroke-width="12" stroke-linecap="round" />
-                        <circle cx="102" cy="88" r="24" fill="#FF5E4D" />
-                        <circle cx="138" cy="78" r="26" fill="#FFC837" />
-                        <circle cx="182" cy="83" r="25" fill="#6BE38C" />
-                        <rect x="205" y="58" width="44" height="64" rx="14" fill="#DDF5FF" />
-                        <rect x="214" y="69" width="26" height="24" rx="7" fill="#6DB3FF" />
-                      </svg>
+                    <div class="basket-illustration">
+                      <img src="https://images.pexels.com/photos/9705825/pexels-photo-9705825.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Shoppers filling a grocery cart in a supermarket aisle" />
                     </div>
                   </article>
 
@@ -476,7 +499,9 @@
               <p>Build the weekly basket with bright essentials and meal-ready ingredients.</p>
             </div>
             <div>
-              <svg viewBox="0 0 260 170"><circle cx="72" cy="92" r="34" fill="#FF6B5E" /><circle cx="123" cy="79" r="31" fill="#FFC83D" /><circle cx="173" cy="92" r="35" fill="#78D66A" /></svg>
+              <div class="category-photo">
+                <img src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fresh fruits and vegetables displayed in a grocery store" />
+              </div>
               <ul class="bullet-list">
                 <li>Daily freshness cues</li>
                 <li>Meal planning friendly</li>
@@ -492,7 +517,9 @@
               <p>Restock practical items with a dedicated utility-focused zone.</p>
             </div>
             <div>
-              <svg viewBox="0 0 260 170"><rect x="78" y="38" width="48" height="90" rx="16" fill="#4DB8FF" /><rect x="136" y="52" width="52" height="78" rx="18" fill="#8BDA9C" /></svg>
+              <div class="category-photo">
+                <img src="https://images.pexels.com/photos/10558186/pexels-photo-10558186.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cleaning products arranged on a shelf" />
+              </div>
               <ul class="bullet-list">
                 <li>Home refill ready</li>
                 <li>Clear utility messaging</li>
@@ -508,7 +535,9 @@
               <p>Blend convenience and discovery with a cleaner tech presentation.</p>
             </div>
             <div>
-              <svg viewBox="0 0 260 170"><rect x="44" y="34" width="136" height="86" rx="18" fill="#3657FF" opacity="0.86" /><rect x="192" y="58" width="28" height="60" rx="14" fill="#5B6C84" /></svg>
+              <div class="category-photo">
+                <img src="https://images.pexels.com/photos/19599329/pexels-photo-19599329.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Small kitchen appliances displayed on a countertop" />
+              </div>
               <ul class="bullet-list">
                 <li>Appliances worth browsing</li>
                 <li>Giftable and useful devices</li>
@@ -524,7 +553,9 @@
               <p>Make value obvious with discount cues, campaign blocks, and hero-level deal visibility.</p>
             </div>
             <div>
-              <svg viewBox="0 0 260 170"><rect x="48" y="42" width="164" height="86" rx="22" fill="#fff" opacity="0.84" /><circle cx="194" cy="74" r="22" fill="#DA2F39" /><text x="194" y="81" text-anchor="middle" font-size="14" font-family="Arial" fill="white">-40%</text></svg>
+              <div class="category-photo">
+                <img src="https://images.pexels.com/photos/28907758/pexels-photo-28907758.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Supermarket aisle with packaged grocery products" />
+              </div>
               <ul class="bullet-list">
                 <li>Visible savings fast</li>
                 <li>Campaign-led homepage energy</li>
@@ -547,28 +578,28 @@
 
         <div class="product-grid">
           <article class="product-card">
-            <div class="product-media fruit"><svg viewBox="0 0 220 180"><circle cx="68" cy="100" r="34" fill="#FF685C" /><circle cx="113" cy="84" r="31" fill="#FFCB45" /><circle cx="152" cy="102" r="34" fill="#84D96B" /></svg></div>
+            <div class="product-media fruit"><img src="https://images.pexels.com/photos/28670064/pexels-photo-28670064.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fresh fruit arranged in a market display" /></div>
             <div class="product-meta"><span>Fresh Picks</span><span>Top Value</span></div>
             <h3>Seasonal Fruit Box</h3>
             <p>Bright, family-friendly produce for breakfasts, snacks, and weekly meal prep.</p>
             <div class="price-row"><div class="price">AED 24</div><a href="#visit" class="button button-secondary">Add to List</a></div>
           </article>
           <article class="product-card">
-            <div class="product-media cleaning"><svg viewBox="0 0 220 180"><rect x="74" y="38" width="50" height="92" rx="16" fill="#4EB4FF" /><rect x="128" y="56" width="40" height="72" rx="16" fill="#7AD89B" /></svg></div>
+            <div class="product-media cleaning"><img src="https://images.pexels.com/photos/10558186/pexels-photo-10558186.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cleaning and household products" /></div>
             <div class="product-meta"><span>Home Care</span><span>Bundle Deal</span></div>
             <h3>Cleaning Refill Pack</h3>
             <p>Refill your utility shelf with detergents, sprays, and daily cleaning basics.</p>
             <div class="price-row"><div class="price">AED 39</div><a href="#visit" class="button button-secondary">Add to List</a></div>
           </article>
           <article class="product-card">
-            <div class="product-media blender"><svg viewBox="0 0 220 180"><rect x="82" y="36" width="56" height="62" rx="14" fill="#F7FBFF" stroke="#5D74FF" stroke-width="6" /><rect x="76" y="116" width="68" height="28" rx="14" fill="#1E2B46" /></svg></div>
+            <div class="product-media blender"><img src="https://images.pexels.com/photos/19599329/pexels-photo-19599329.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Kitchen appliances on display" /></div>
             <div class="product-meta"><span>Appliances</span><span>Staff Pick</span></div>
             <h3>Compact Blender Pro</h3>
             <p>Useful countertop performance for smoothies, sauces, and quick family prep.</p>
             <div class="price-row"><div class="price">AED 119</div><a href="#visit" class="button button-secondary">Add to List</a></div>
           </article>
           <article class="product-card">
-            <div class="product-media snacks"><svg viewBox="0 0 220 180"><path d="M88 34h44l16 102H72L88 34z" fill="#FF5967" /><circle cx="156" cy="118" r="20" fill="#FFC84B" /></svg></div>
+            <div class="product-media snacks"><img src="https://images.pexels.com/photos/28907758/pexels-photo-28907758.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Packaged grocery products on supermarket shelves" /></div>
             <div class="product-meta"><span>Snacks</span><span>Promo Pack</span></div>
             <h3>Family Snack Bundle</h3>
             <p>Smart checkout-ready favorites for movie nights, lunch boxes, and quick cravings.</p>
@@ -620,13 +651,9 @@
               <strong>About Carrefour</strong>
               <span class="chip">Sharjah, UAE</span>
             </div>
-            <svg viewBox="0 0 540 320" aria-hidden="true">
-              <rect x="26" y="84" width="488" height="178" rx="34" fill="#ffffff" opacity="0.7" />
-              <circle cx="146" cy="166" r="52" fill="#FF6254" />
-              <circle cx="220" cy="140" r="48" fill="#FFC93D" />
-              <circle cx="300" cy="166" r="54" fill="#6ED37A" />
-              <rect x="360" y="96" width="84" height="128" rx="28" fill="#9AD5FF" />
-            </svg>
+            <div class="story-image-wrap">
+              <img class="story-image" src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fresh grocery produce section inside a supermarket" />
+            </div>
           </article>
 
           <article class="story-panel copy">
@@ -722,7 +749,7 @@
             <ul class="link-list">
               <li><a href="#visit">Visit the Store</a></li>
               <li><a href="#services">Service Highlights</a></li>
-              <li><a href="#fresh">Fresh Market</a></li>
+              <li><a href="#about">About Carrefour</a></li>
             </ul>
           </article>
           <article class="foot-card">
