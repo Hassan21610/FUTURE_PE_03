@@ -1,38 +1,38 @@
 # Carrefour Hypermarket Landing Page
 
-Static homepage for Carrefour Hypermarket in Sharjah, built as a single `index.html` file and ready for GitHub Pages.
+A responsive landing page for Carrefour Hypermarket in Sharjah, UAE, built with HTML and CSS and deployed on GitHub Pages.
 
-## Run locally
+## Live Website
 
-Open `index.html` directly in a browser, or run:
+[Visit the live site](https://hassan21610.github.io/FUTURE_PE_01/)
 
-```powershell
-start index.html
-```
+## About the Project
 
-## Publish to GitHub Pages
+This project is a simple retail landing page created to showcase a clean and user-friendly shopping experience. It highlights key shopping categories, weekly promotions, and practical reasons for customers to visit Carrefour Hypermarket.
 
-1. Create a new GitHub repository.
-2. Upload the contents of this folder.
-3. Push to the `main` branch.
-4. In GitHub, open `Settings` -> `Pages`.
-5. Under `Build and deployment`, choose `GitHub Actions`.
-6. Wait for the workflow to finish.
+## Features
 
-Your site link will be:
+- Responsive homepage design
+- Hero section with call-to-action buttons
+- Product category sections
+- Trust and value section
+- Weekly deals promotion section
+- GitHub Pages deployment
+
+## Built With
+
+- HTML5
+- CSS3
+- GitHub Pages
+- GitHub Actions
+
+## Project Structure
 
 ```text
-https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY_NAME/
-```
-
-If your repository is named `YOUR_GITHUB_USERNAME.github.io`, the site link will be:
-
-```text
-https://YOUR_GITHUB_USERNAME.github.io/
-```
-
-## Files
-
-- `index.html`: main landing page
-- `.nojekyll`: disables Jekyll processing on GitHub Pages
-- `.github/workflows/pages.yml`: deploys the site to GitHub Pages
+.
+|-- .github/
+|   `-- workflows/
+|       `-- pages.yml
+|-- .nojekyll
+|-- index.html
+`-- README.md
