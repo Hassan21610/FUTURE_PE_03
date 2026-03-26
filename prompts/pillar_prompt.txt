@@ -1,0 +1,23 @@
+You are an SEO expert and content strategist.
+
+Generate a high-ranking pillar blog for a business website.
+
+Business Type: Aesthetic Skin Clinic
+Location: Dubai
+Target Audience: People looking for skincare treatments
+
+Primary Keyword: Best Skin Clinic in Dubai
+
+Instructions:
+- Create a detailed blog with H1, H2, H3 headings
+- Include introduction, services, benefits, pricing insights, and FAQs
+- Naturally include the keyword and variations
+- Optimize for local SEO (Dubai-based searches)
+- Add internal linking suggestions to related blogs
+- Write in a human, trustworthy, conversion-focused tone
+- End with a strong CTA (book consultation)
+
+Output:
+- Full blog (1000-1500 words)
+- SEO-optimized structure
+- Internal linking section

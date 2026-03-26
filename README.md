@@ -1,46 +1,20 @@
-# UGC Ad Content Generation System
+# SEO Content Cluster - Aesthetic Skin Clinic Dubai
 
-## Overview
-This project demonstrates a prompt-based workflow for generating UGC-style ad content for social media using AI tools like ChatGPT.
+This project demonstrates how AI and prompt engineering can generate SEO-optimized content clusters for a local business website.
 
-## Objective
-To create authentic, non-salesy ad content for Instagram Reels that feels natural, relatable, and suitable for real brand marketing use.
+## What's Included
+- 1 pillar blog
+- 5 supporting blogs
+- Keyword and intent strategy
+- Prompt system for blog generation and local SEO refinement
 
-## Brand and Product
-- Brand: The Ordinary
-- Product: Niacinamide 10% + Zinc 1%
+## Goal
+To help local businesses rank on Google and generate leads using structured SEO content.
 
-## Features
-- UGC-style hook generation
-- Short-form ad script generation
-- Soft CTA generation
-- Instagram caption generation
-- Prompt files separated from generated outputs
-
-## Prompt System
-The system uses structured prompts to:
-1. Generate hooks
-2. Convert hooks into scripts
-3. Generate soft CTAs
-4. Generate captions
-
-## Output
-The deliverable includes:
-- 12 hooks
-- 5 ad scripts
-- 10 soft CTAs
-- 10 captions
-
-## Tools Used
-- ChatGPT
-- Prompt engineering
-
-## Use Case
-This system can be used by:
-- Marketing agencies
-- D2C brands
-- Content creators
-- Freelancers
+## Business Focus
+- Business: Aesthetic Skin Clinic
+- Location: Dubai, UAE
+- Audience: People looking for skincare treatments
 
 ## Repository Structure
 ```text
@@ -49,21 +23,27 @@ This system can be used by:
 |   `-- workflows/
 |       `-- pages.yml
 |-- .nojekyll
-|-- index.html
-|-- outputs/
-|   |-- captions.txt
-|   |-- cta.txt
-|   |-- hooks.txt
-|   `-- scripts.txt
+|-- blogs/
+|   |-- acne_blog.md
+|   |-- cost_blog.md
+|   |-- dermatologist_blog.md
+|   |-- hydrafacial_blog.md
+|   |-- laser_blog.md
+|   `-- pillar_blog.md
 |-- prompts/
-|   |-- caption_prompt.txt
-|   |-- cta_prompt.txt
-|   |-- hook_prompt.txt
-|   `-- script_prompt.txt
+|   |-- cluster_prompt.txt
+|   |-- local_seo_prompt.txt
+|   |-- pillar_prompt.txt
+|   `-- supporting_prompt.txt
+|-- index.html
 |-- OUTPUTS.md
 |-- PROMPTS.md
 `-- README.md
 ```
+
+## Tools Used
+- ChatGPT
+- Google Search (keyword inspiration)
 
 ## Author
 Created by Hassan21610

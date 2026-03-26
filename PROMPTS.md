@@ -1,99 +1,101 @@
-# Prompt System
+# SEO Prompt System
 
-## Hook Prompt
+## Pillar Blog Prompt
 
-Stored in [prompts/hook_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/hook_prompt.txt).
+Stored in [prompts/pillar_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/pillar_prompt.txt).
 
 ```text
-Generate 12 scroll-stopping UGC hooks for:
+You are an SEO expert and content strategist.
 
-Brand: The Ordinary
-Product: Niacinamide 10% + Zinc 1%
+Generate a high-ranking pillar blog for a business website.
 
-Audience:
-Young adults with oily or blemish-prone skin.
+Business Type: Aesthetic Skin Clinic
+Location: Dubai
+Target Audience: People looking for skincare treatments
 
-Platform:
-Instagram Reels
+Primary Keyword: Best Skin Clinic in Dubai
 
-Rules:
-- Curiosity-driven
-- Relatable
-- Natural tone
-- Not salesy
-- Max 1 sentence per hook
+Instructions:
+- Create a detailed blog with H1, H2, H3 headings
+- Include introduction, services, benefits, pricing insights, and FAQs
+- Naturally include the keyword and variations
+- Optimize for local SEO (Dubai-based searches)
+- Add internal linking suggestions to related blogs
+- Write in a human, trustworthy, conversion-focused tone
+- End with a strong CTA (book consultation)
+
+Output:
+- Full blog (1000-1500 words)
+- SEO-optimized structure
+- Internal linking section
 ```
 
-## Script Prompt
+## Supporting Blog Prompt
 
-Stored in [prompts/script_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/script_prompt.txt).
+Stored in [prompts/supporting_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/supporting_prompt.txt).
 
 ```text
-Using this hook: [INSERT HOOK]
+You are an SEO content writer.
 
-Write a 20-30 second UGC ad script for:
+Generate a supporting blog for a content cluster.
 
-Brand: The Ordinary
-Product: Niacinamide 10% + Zinc 1%
+Business: Aesthetic Skin Clinic
+Location: Dubai
 
-Structure:
-- Hook
-- Problem
-- Personal experience
-- Product usage
-- Result
-- Soft CTA
+Keyword: [INSERT KEYWORD]
 
-Tone:
-Conversational, human, slightly imperfect
+Instructions:
+- Create a blog with clear H1, H2, H3 structure
+- Focus on solving user intent (informational or commercial)
+- Keep it 800-1200 words
+- Include FAQs
+- Add internal linking to the pillar blog
+- Use simple, human language
 
-Avoid:
-- Overhype
-- Unrealistic claims
-- Corporate language
+Output:
+- Full SEO blog
+- Headings + content
+- Internal linking suggestions
 ```
 
-## CTA Prompt
+## Content Cluster Planner Prompt
 
-Stored in [prompts/cta_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/cta_prompt.txt).
+Stored in [prompts/cluster_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/cluster_prompt.txt).
 
 ```text
-Generate 10 soft CTAs for a skincare product.
+You are an SEO strategist.
 
-Rules:
-- Avoid "buy now"
-- Keep it natural
-- Focus on curiosity and suggestion
+Create a content cluster for:
+
+Business: Aesthetic Skin Clinic
+Location: Dubai
+
+Primary Keyword: Best Skin Clinic in Dubai
+
+Instructions:
+- Suggest 5 supporting blog topics
+- Include keyword + search intent for each
+- Explain how they link to the pillar blog
+- Ensure strong local SEO relevance
+
+Output:
+- List format
+- Keywords + intent + purpose
 ```
 
-## Caption Prompt
+## Local SEO Optimization Prompt
 
-Stored in [prompts/caption_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/caption_prompt.txt).
+Stored in [prompts/local_seo_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/local_seo_prompt.txt).
 
 ```text
-Generate 10 Instagram-style captions for a UGC skincare ad.
+Optimize the following blog for local SEO in Dubai.
 
-Brand: The Ordinary
-Product: Niacinamide 10% + Zinc 1%
+Instructions:
+- Add location-based keywords naturally
+- Include phrases like "near me", "Dubai", "UAE"
+- Improve headings for local ranking
+- Add CTA relevant to local customers
 
-Tone:
-- casual
-- relatable
-- slightly playful
-- not salesy
-
-Style:
-- short (1-2 lines)
-- may include emojis (optional)
-- may include hashtags
-
-Focus:
-- skincare struggles
-- simplicity
-- real experience
-- curiosity
-
-Avoid:
-- overly promotional language
-- sounding like a brand ad
+Output:
+- Improved blog
 ```

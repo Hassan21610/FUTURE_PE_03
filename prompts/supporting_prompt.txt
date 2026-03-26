@@ -1,0 +1,21 @@
+You are an SEO content writer.
+
+Generate a supporting blog for a content cluster.
+
+Business: Aesthetic Skin Clinic
+Location: Dubai
+
+Keyword: [INSERT KEYWORD]
+
+Instructions:
+- Create a blog with clear H1, H2, H3 structure
+- Focus on solving user intent (informational or commercial)
+- Keep it 800-1200 words
+- Include FAQs
+- Add internal linking to the pillar blog
+- Use simple, human language
+
+Output:
+- Full SEO blog
+- Headings + content
+- Internal linking suggestions

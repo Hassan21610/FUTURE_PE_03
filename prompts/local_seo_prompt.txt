@@ -1,0 +1,10 @@
+Optimize the following blog for local SEO in Dubai.
+
+Instructions:
+- Add location-based keywords naturally
+- Include phrases like "near me", "Dubai", "UAE"
+- Improve headings for local ranking
+- Add CTA relevant to local customers
+
+Output:
+- Improved blog

@@ -1,6 +1,0 @@
-Generate 10 soft CTAs for a skincare product.
-
-Rules:
-- Avoid "buy now"
-- Keep it natural
-- Focus on curiosity and suggestion

@@ -1,0 +1,18 @@
+You are an SEO strategist.
+
+Create a content cluster for:
+
+Business: Aesthetic Skin Clinic
+Location: Dubai
+
+Primary Keyword: Best Skin Clinic in Dubai
+
+Instructions:
+- Suggest 5 supporting blog topics
+- Include keyword + search intent for each
+- Explain how they link to the pillar blog
+- Ensure strong local SEO relevance
+
+Output:
+- List format
+- Keywords + intent + purpose
