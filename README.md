@@ -14,7 +14,7 @@ To create authentic, non-salesy ad content for Instagram Reels that feels natura
 - UGC-style hook generation
 - Short-form ad script generation
 - Soft CTA generation
-- Optional caption ideas
+- Instagram caption generation
 - Prompt files separated from generated outputs
 
 ## Prompt System
@@ -22,13 +22,14 @@ The system uses structured prompts to:
 1. Generate hooks
 2. Convert hooks into scripts
 3. Generate soft CTAs
+4. Generate captions
 
 ## Output
 The deliverable includes:
 - 12 hooks
 - 5 ad scripts
 - 10 soft CTAs
-- 5 optional captions
+- 10 captions
 
 ## Tools Used
 - ChatGPT
@@ -51,9 +52,11 @@ This system can be used by:
 |-- index.html
 |-- outputs/
 |   |-- captions.txt
+|   |-- cta.txt
 |   |-- hooks.txt
 |   `-- scripts.txt
 |-- prompts/
+|   |-- caption_prompt.txt
 |   |-- cta_prompt.txt
 |   |-- hook_prompt.txt
 |   `-- script_prompt.txt

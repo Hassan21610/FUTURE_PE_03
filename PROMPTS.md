@@ -65,3 +65,35 @@ Rules:
 - Keep it natural
 - Focus on curiosity and suggestion
 ```
+
+## Caption Prompt
+
+Stored in [prompts/caption_prompt.txt](/c:/Users/Admin/Desktop/Future%20Intern/prompts/caption_prompt.txt).
+
+```text
+Generate 10 Instagram-style captions for a UGC skincare ad.
+
+Brand: The Ordinary
+Product: Niacinamide 10% + Zinc 1%
+
+Tone:
+- casual
+- relatable
+- slightly playful
+- not salesy
+
+Style:
+- short (1-2 lines)
+- may include emojis (optional)
+- may include hashtags
+
+Focus:
+- skincare struggles
+- simplicity
+- real experience
+- curiosity
+
+Avoid:
+- overly promotional language
+- sounding like a brand ad
+```
