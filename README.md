@@ -1,72 +1,47 @@
-# Carrefour Hypermarket Landing Page
+# UGC Ad Content Generation System
 
-A responsive landing page for Carrefour Hypermarket in Sharjah, UAE, built with HTML and CSS and deployed on GitHub Pages.
+## Overview
+This project demonstrates a prompt-based workflow for generating UGC-style ad content for social media using AI tools like ChatGPT.
 
-## Live Website
+## Objective
+To create authentic, non-salesy ad content for Instagram Reels that feels natural, relatable, and suitable for real brand marketing use.
 
-[Visit the live site](https://hassan21610.github.io/FUTURE_PE_01/)
-
-## Internship Submission
-
-This repository was prepared for **Future Interns - Prompt Engineering Task 1 (2026)**.
-
-Task page:
-
-`https://futureinterns.com/prompt-engineering-task-1-2026/`
-
-The task requires:
-
-- structured prompts
-- generated outputs
-- a public GitHub repository
-- a README explaining the business chosen, prompt logic, and tool used
-
-## Business Chosen
-
-- **Business:** Carrefour Hypermarket
-- **Location:** Sharjah, UAE
-- **Business Type:** Hypermarket / Retail Store
-
-## Tool Used
-
-- ChatGPT
-
-## Prompt Logic
-
-The prompt workflow was divided into clear steps:
-
-1. Generate homepage copy with a clear value proposition.
-2. Generate category-based content for the business.
-3. Generate CTA sections for stronger conversion messaging.
-4. Combine the generated outputs into a full homepage layout.
-
-This method keeps the prompt structure organized and reusable for other local business websites.
-
-## Repository Contents
-
-- `index.html` -> final implemented landing page
-- `PROMPTS.md` -> structured prompts used during content generation
-- `OUTPUTS.md` -> generated written outputs
-- `.github/workflows/pages.yml` -> GitHub Pages deployment workflow
+## Brand and Product
+- Brand: The Ordinary
+- Product: Niacinamide 10% + Zinc 1%
 
 ## Features
+- UGC-style hook generation
+- Short-form ad script generation
+- Soft CTA generation
+- Optional caption ideas
+- Prompt files separated from generated outputs
 
-- Responsive homepage design
-- Hero section with call-to-action buttons
-- Product category sections
-- Trust and value section
-- Weekly deals promotion section
-- GitHub Pages deployment
+## Prompt System
+The system uses structured prompts to:
+1. Generate hooks
+2. Convert hooks into scripts
+3. Generate soft CTAs
 
-## Built With
+## Output
+The deliverable includes:
+- 12 hooks
+- 5 ad scripts
+- 10 soft CTAs
+- 5 optional captions
 
-- HTML5
-- CSS3
-- GitHub Pages
-- GitHub Actions
+## Tools Used
+- ChatGPT
+- Prompt engineering
 
-## Project Structure
+## Use Case
+This system can be used by:
+- Marketing agencies
+- D2C brands
+- Content creators
+- Freelancers
 
+## Repository Structure
 ```text
 .
 |-- .github/
@@ -74,19 +49,18 @@ This method keeps the prompt structure organized and reusable for other local bu
 |       `-- pages.yml
 |-- .nojekyll
 |-- index.html
+|-- outputs/
+|   |-- captions.txt
+|   |-- hooks.txt
+|   `-- scripts.txt
+|-- prompts/
+|   |-- cta_prompt.txt
+|   |-- hook_prompt.txt
+|   `-- script_prompt.txt
 |-- OUTPUTS.md
 |-- PROMPTS.md
 `-- README.md
 ```
 
-## Run Locally
-
-Open `index.html` in your browser, or use:
-
-```powershell
-start index.html
-```
-
 ## Author
-
 Created by Hassan21610
